@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Enable 2FA | Secure Login System{% endblock %}
+
+{% block content %}
+<section class="card form-card wide-card">
+  <h1>Enable two-factor authentication</h1>
+  <p class="muted">Scan the QR code with an authenticator app, then enter the generated 6-digit code to confirm setup.</p>
+
+  <div class="two-factor-layout">
+    <div class="qr-panel">
+      <img src="data:image/png;base64,{{ qr_data }}" alt="Two-factor authentication QR code">
+      <p class="muted small">Manual secret: <span class="mono">{{ secret }}</span></p>
+      <p class="muted small">Provisioning URI: <span class="mono break-word">{{ provisioning_uri }}</span></p>
+    </div>
+
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <label>{{ form.code.label }}</label>
+      {{ form.code(class_='input', inputmode='numeric', autocomplete='one-time-code', placeholder='123456') }}
+      {% for error in form.code.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+
+      {{ form.submit(class_='button primary full-width') }}
+    </form>
+  </div>
+</section>
+{% endblock %}

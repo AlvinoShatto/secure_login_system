@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | Secure Login System{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+  <h1>Create your account</h1>
+  <p class="muted">Use a strong password with at least 12 characters, mixed case, a number, and a symbol.</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label>{{ form.email.label }}</label>
+    {{ form.email(class_='input', autocomplete='email') }}
+    {% for error in form.email.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+
+    <label>{{ form.password.label }}</label>
+    {{ form.password(class_='input', autocomplete='new-password') }}
+    {% for error in form.password.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+
+    <label>{{ form.confirm_password.label }}</label>
+    {{ form.confirm_password(class_='input', autocomplete='new-password') }}
+    {% for error in form.confirm_password.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+
+    {{ form.submit(class_='button primary full-width') }}
+  </form>
+</section>
+{% endblock %}

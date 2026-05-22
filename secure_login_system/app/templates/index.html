@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Secure Login System{% endblock %}
+
+{% block content %}
+<section class="hero card">
+  <div>
+    <span class="eyebrow">Security-first auth demo</span>
+    <h1>Secure login with hashed passwords, validation, sessions, and optional 2FA.</h1>
+    <p>
+      This project uses Argon2 password hashing, SQLAlchemy for injection-safe database access,
+      Flask-Login for session control, and TOTP-based two-factor authentication.
+    </p>
+    <div class="actions">
+      <a class="button primary" href="{{ url_for('main.register') }}">Create account</a>
+      <a class="button secondary" href="{{ url_for('main.login') }}">Sign in</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    <div class="stat">
+      <strong>Argon2</strong>
+      <span>Password hashing</span>
+    </div>
+    <div class="stat">
+      <strong>SQLAlchemy</strong>
+      <span>Injection-safe queries</span>
+    </div>
+    <div class="stat">
+      <strong>Flask-Login</strong>
+      <span>Session management</span>
+    </div>
+    <div class="stat">
+      <strong>TOTP</strong>
+      <span>Optional 2FA</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

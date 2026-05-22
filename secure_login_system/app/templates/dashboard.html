@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Secure Login System{% endblock %}
+
+{% block content %}
+<section class="card dashboard-card">
+  <div class="dashboard-header">
+    <div>
+      <span class="eyebrow">Authenticated session</span>
+      <h1>Welcome back</h1>
+      <p class="muted">Signed in as {{ current_user.email }}.</p>
+    </div>
+    <div class="session-badge">Active</div>
+  </div>
+
+  <div class="grid two-col">
+    <div class="info-card">
+      <h2>Account status</h2>
+      <p><strong>2FA:</strong> {{ 'Enabled' if current_user.totp_enabled else 'Disabled' }}</p>
+      <p><strong>Last login:</strong> {{ current_user.last_login_at or 'First login pending' }}</p>
+    </div>
+    <div class="info-card">
+      <h2>Security actions</h2>
+      {% if current_user.totp_enabled %}
+        <p>Your account is protected with two-factor authentication.</p>
+        <form method="post" action="{{ url_for('main.disable_two_factor') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button secondary" type="submit">Disable 2FA</button>
+        </form>
+      {% else %}
+        <p>Add a second factor to block password-only access.</p>
+        <a class="button secondary" href="{{ url_for('main.enable_two_factor') }}">Enable 2FA</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
